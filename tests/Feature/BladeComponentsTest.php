@@ -126,4 +126,47 @@ class BladeComponentsTest extends TestCase
         $this->assertStringContainsString('aria-label="Loading equipment"', $html);
         $this->assertStringContainsString('motion-reduce:animate-none', $html);
     }
+
+    public function test_invalid_variants_fall_back_safely_and_content_is_escaped(): void
+    {
+        $html = $this->blade(<<<'BLADE'
+            <x-ui.button variant="unknown">{{ $payload }}</x-ui.button>
+            <x-ui.badge variant="unknown">{{ $payload }}</x-ui.badge>
+            <x-ui.loading size="unknown" />
+            <x-ui.modal title="Confirmation" size="unknown">{{ $payload }}</x-ui.modal>
+            <x-ui.dropdown label="Options" align="unknown">Menu content</x-ui.dropdown>
+            <x-ui.empty-state :title="$payload" />
+        BLADE, ['payload' => '<script>alert(1)</script>']);
+
+        $this->assertStringContainsString('bg-brand-700', $html);
+        $this->assertStringContainsString('bg-disabled text-secondary-text', $html);
+        $this->assertStringContainsString('size-6 border-2', $html);
+        $this->assertStringContainsString('max-w-2xl', $html);
+        $this->assertStringContainsString('right-0', $html);
+        $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $html);
+        $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
+    }
+
+    public function test_badge_maps_all_supported_domain_statuses(): void
+    {
+        $statusVariants = [
+            'Published' => 'bg-success/10',
+            'Unavailable' => 'bg-warning/10',
+            'Archived' => 'bg-disabled',
+            'Suspended' => 'bg-danger/10',
+            'Planned' => 'bg-info/10',
+            'Ongoing' => 'bg-info/10',
+            'Completed' => 'bg-success/10',
+            'Cancelled' => 'bg-disabled',
+            'Active' => 'bg-success/10',
+            'Inactive' => 'bg-disabled',
+        ];
+
+        foreach ($statusVariants as $status => $variantClass) {
+            $html = $this->blade('<x-ui.badge :status="$status" />', ['status' => $status]);
+
+            $this->assertStringContainsString($status, $html);
+            $this->assertStringContainsString($variantClass, $html);
+        }
+    }
 }

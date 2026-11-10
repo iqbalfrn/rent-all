@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import disclosure from '../../resources/js/components/disclosure.js';
 import dropdown from '../../resources/js/components/dropdown.js';
+import { registerAlpineComponents } from '../../resources/js/components/index.js';
 import modal from '../../resources/js/components/modal.js';
 
 function withDocument(documentMock, callback) {
@@ -17,6 +19,32 @@ function withDocument(documentMock, callback) {
         }
     }
 }
+
+test('Alpine component registry registers each reusable data component once', () => {
+    const registrations = new Map();
+    const Alpine = {
+        data(name, factory) {
+            assert.equal(registrations.has(name), false);
+            registrations.set(name, factory);
+        },
+    };
+
+    registerAlpineComponents(Alpine);
+
+    assert.deepEqual([...registrations.keys()], ['disclosure', 'dropdown', 'modal']);
+});
+
+test('disclosure opens, closes, and toggles', () => {
+    const state = disclosure();
+
+    assert.equal(state.open, false);
+    state.toggle();
+    assert.equal(state.open, true);
+    state.close();
+    assert.equal(state.open, false);
+    state.toggle();
+    assert.equal(state.open, true);
+});
 
 test('modal opens with focus, traps focus, and restores focus on close', () => {
     let triggerFocused = false;

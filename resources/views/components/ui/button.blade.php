@@ -7,7 +7,7 @@
 
 @php
     $variants = [
-        'primary' => 'border-transparent bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-700',
+        'primary' => 'border-transparent bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700',
         'secondary' => 'border-border bg-surface text-primary-text hover:bg-background',
         'danger' => 'border-transparent bg-danger text-white hover:bg-danger/90',
     ];
