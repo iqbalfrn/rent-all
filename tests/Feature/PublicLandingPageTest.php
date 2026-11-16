@@ -32,7 +32,9 @@ class PublicLandingPageTest extends TestCase
 
         $response->assertOk()
             ->assertViewIs('welcome')
-            ->assertSee('The right equipment for your next project.')
+            ->assertSee('Professional equipment to run your business.')
+            ->assertSee('images/hero-espresso-machine-1200.webp', false)
+            ->assertDontSee('images.unsplash.com', false)
             ->assertSee('Explore Equipment')
             ->assertSee('Register Equipment')
             ->assertSee('What are you working on?')

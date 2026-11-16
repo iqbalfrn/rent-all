@@ -6,12 +6,12 @@
     <div class="space-y-20 pb-12 sm:space-y-24 sm:pb-16">
         <section class="grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-2 lg:gap-14" aria-labelledby="hero-title">
             <div class="max-w-2xl">
-                <p class="mb-4 text-body-small font-semibold uppercase text-brand-800">Equipment rental, made straightforward</p>
+                <p class="mb-4 text-body-small font-semibold uppercase text-brand-800">Business equipment rental</p>
                 <h1 id="hero-title" class="max-w-xl text-4xl font-bold leading-tight text-primary-text sm:text-5xl lg:text-display">
-                    The right equipment for your next project.
+                    Professional equipment to run your business.
                 </h1>
                 <p class="mt-5 max-w-xl text-body-large text-secondary-text">
-                    Discover equipment shared by local owners and find what you need for work at home, in the garden, or in the workshop.
+                    Rent commercial-grade equipment from local owners, from espresso machines for your café to tools for your workshop, without the upfront cost of buying.
                 </p>
 
                 <div class="mt-7 flex flex-wrap gap-3">
@@ -26,18 +26,18 @@
 
             <figure class="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-brand-100">
                 <img
-                    src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
-                    srcset="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w, https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w"
+                    src="{{ asset('images/hero-espresso-machine-1200.webp') }}"
+                    srcset="{{ asset('images/hero-espresso-machine-640.webp') }} 640w, {{ asset('images/hero-espresso-machine-960.webp') }} 960w, {{ asset('images/hero-espresso-machine-1200.webp') }} 1200w"
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     width="1200"
                     height="900"
-                    alt="Hand tools arranged on a workshop bench"
+                    alt="La Marzocco espresso machine on a café counter"
                     class="size-full object-cover"
                     fetchpriority="high"
                     decoding="async"
                 >
                 <figcaption class="absolute bottom-3 left-3 rounded-sm bg-surface/95 px-3 py-1.5 text-caption font-medium text-secondary-text">
-                    Illustrative workspace image
+                    Photo: Fumiaki Hayashi / Unsplash
                 </figcaption>
             </figure>
         </section>
