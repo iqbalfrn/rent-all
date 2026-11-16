@@ -1,0 +1,130 @@
+@extends('layouts.admin.app')
+
+@section('title', 'User management — RENT-ALL')
+
+@section('content')
+    @php
+        $search = is_string(request('search')) ? request('search') : '';
+        $hasFilters = request()->filled('search') || request()->filled('role') || request()->filled('status');
+    @endphp
+
+    <div class="space-y-8">
+        <header>
+            <h1 class="text-heading-2 text-primary-text">User management</h1>
+            <p class="mt-1 text-body text-secondary-text">Search, review, and manage owner accounts.</p>
+        </header>
+
+        <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap items-end gap-3">
+            <div class="min-w-56 flex-1">
+                <label for="search" class="block text-body-small font-semibold text-primary-text">Search</label>
+                <input
+                    type="search"
+                    id="search"
+                    name="search"
+                    value="{{ $search }}"
+                    placeholder="Username, full name, or email"
+                    class="mt-1 block min-h-10 w-full rounded-md border border-border bg-surface px-3 py-2 text-body-small text-primary-text placeholder:text-muted-text focus:border-brand-700 focus:outline-none"
+                >
+            </div>
+            <div>
+                <label for="role" class="block text-body-small font-semibold text-primary-text">Role</label>
+                <select
+                    id="role"
+                    name="role"
+                    class="mt-1 block min-h-10 rounded-md border border-border bg-surface px-3 py-2 text-body-small text-primary-text focus:border-brand-700 focus:outline-none"
+                >
+                    <option value="">All roles</option>
+                    <option value="admin" @selected(request('role') === 'admin')>Admin</option>
+                    <option value="owner" @selected(request('role') === 'owner')>Owner</option>
+                </select>
+            </div>
+            <div>
+                <label for="status" class="block text-body-small font-semibold text-primary-text">Status</label>
+                <select
+                    id="status"
+                    name="status"
+                    class="mt-1 block min-h-10 rounded-md border border-border bg-surface px-3 py-2 text-body-small text-primary-text focus:border-brand-700 focus:outline-none"
+                >
+                    <option value="">All statuses</option>
+                    <option value="active" @selected(request('status') === 'active')>Active</option>
+                    <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
+                </select>
+            </div>
+            <x-ui.button type="submit" variant="secondary">Filter</x-ui.button>
+            @if ($hasFilters)
+                <a href="{{ route('admin.users.index') }}" class="inline-flex min-h-10 items-center justify-center rounded-md px-3 py-2 text-body-small font-semibold text-secondary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                    Reset
+                </a>
+            @endif
+        </form>
+
+        <x-ui.card padding="false">
+            @if ($users->isEmpty())
+                @if ($hasFilters)
+                    <x-ui.empty-state
+                        title="No matching users"
+                        description="Try a different search term, role, or status filter."
+                    >
+                        <x-slot:action>
+                            <a href="{{ route('admin.users.index') }}" class="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-body-small font-semibold text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                                Clear filters
+                            </a>
+                        </x-slot:action>
+                    </x-ui.empty-state>
+                @else
+                    <x-ui.empty-state
+                        title="No users yet"
+                        description="Registered accounts will appear here."
+                    />
+                @endif
+            @else
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[48rem] text-left text-body-small">
+                        <thead>
+                            <tr class="border-b border-border text-caption uppercase text-muted-text">
+                                <th scope="col" class="px-5 py-3 font-semibold">Username</th>
+                                <th scope="col" class="px-5 py-3 font-semibold">Full name</th>
+                                <th scope="col" class="px-5 py-3 font-semibold">Email</th>
+                                <th scope="col" class="px-5 py-3 font-semibold">Role</th>
+                                <th scope="col" class="px-5 py-3 font-semibold">Status</th>
+                                <th scope="col" class="px-5 py-3 font-semibold">Registered</th>
+                                <th scope="col" class="px-5 py-3"><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            @foreach ($users as $user)
+                                <tr class="hover:bg-background">
+                                    <td class="px-5 py-3">
+                                        <a href="{{ route('admin.users.show', $user) }}" class="font-semibold text-primary-text hover:text-brand-800 hover:underline focus-visible:outline-2 focus-visible:outline-brand-700">
+                                            {{ $user->username ?? '—' }}
+                                        </a>
+                                    </td>
+                                    <td class="px-5 py-3 text-primary-text">{{ $user->full_name ?? $user->name }}</td>
+                                    <td class="px-5 py-3 text-secondary-text">{{ $user->email }}</td>
+                                    <td class="px-5 py-3">
+                                        <x-ui.badge :variant="$user->isAdmin() ? 'info' : 'neutral'">{{ ucfirst($user->role) }}</x-ui.badge>
+                                    </td>
+                                    <td class="px-5 py-3">
+                                        <x-ui.badge :status="$user->status" />
+                                    </td>
+                                    <td class="px-5 py-3 whitespace-nowrap text-secondary-text">{{ $user->created_at->format('j M Y') }}</td>
+                                    <td class="px-5 py-3 text-right">
+                                        <a href="{{ route('admin.users.show', $user) }}" class="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-3 py-2 text-body-small font-semibold text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                @if ($users->hasPages())
+                    <div class="px-5 py-4">
+                        <x-ui.pagination :paginator="$users" />
+                    </div>
+                @endif
+            @endif
+        </x-ui.card>
+    </div>
+@endsection
