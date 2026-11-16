@@ -24,11 +24,19 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->name();
+
         return [
-            'name' => fake()->name(),
+            'name' => $name,
+            'full_name' => $name,
+            'username' => fake()->unique()->regexify('[a-z]{4,8}_[0-9]{3,4}'),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => 'owner',
+            'status' => 'active',
+            'deactivation_reason' => null,
+            'deactivated_at' => null,
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,6 +48,38 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Indicate that the user has an admin role.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'admin',
+        ]);
+    }
+
+    /**
+     * Indicate that the user has an owner role.
+     */
+    public function owner(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'owner',
+        ]);
+    }
+
+    /**
+     * Indicate that the user account is inactive.
+     */
+    public function inactive(?string $reason = 'Account deactivated by administrator'): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => 'inactive',
+            'deactivation_reason' => $reason,
+            'deactivated_at' => now(),
         ]);
     }
 }
