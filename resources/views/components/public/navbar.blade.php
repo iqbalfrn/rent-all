@@ -6,8 +6,8 @@
             </a>
 
             <div class="hidden items-center gap-6 md:flex">
-                <a href="{{ url('/') }}" class="rounded-sm text-body-small font-medium text-secondary-text hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700" aria-current="page">Home</a>
-                <a href="{{ url('/equipment') }}" class="rounded-sm text-body-small font-medium text-secondary-text hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">Equipment Catalog</a>
+                <a href="{{ url('/') }}" class="rounded-sm text-body-small font-medium text-secondary-text hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700" @if (request()->is('/')) aria-current="page" @endif>Home</a>
+                <a href="{{ url('/equipment') }}" class="rounded-sm text-body-small font-medium text-secondary-text hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700" @if (request()->is('equipment') || request()->is('equipment/*')) aria-current="page" @endif>Equipment Catalog</a>
                 <a href="{{ url('/login') }}" class="rounded-sm px-2 py-2 text-body-small font-semibold text-primary-text hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">Login</a>
                 <a href="{{ url('/register') }}" class="inline-flex min-h-10 items-center justify-center rounded-md bg-brand-700 px-4 py-2 text-body-small font-semibold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">Register</a>
             </div>
@@ -38,8 +38,8 @@
             x-show="open"
             class="flex flex-col gap-1 border-t border-border py-3 md:hidden"
         >
-            <a href="{{ url('/') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-medium text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-brand-700" aria-current="page">Home</a>
-            <a href="{{ url('/equipment') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-medium text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-brand-700">Equipment Catalog</a>
+            <a href="{{ url('/') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-medium text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-brand-700" @if (request()->is('/')) aria-current="page" @endif>Home</a>
+            <a href="{{ url('/equipment') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-medium text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-brand-700" @if (request()->is('equipment') || request()->is('equipment/*')) aria-current="page" @endif>Equipment Catalog</a>
             <a href="{{ url('/login') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-medium text-primary-text hover:bg-background focus-visible:outline-2 focus-visible:outline-brand-700">Login</a>
             <a href="{{ url('/register') }}" x-on:click="close()" class="rounded-md px-3 py-2 text-body-small font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700">Register</a>
         </div>

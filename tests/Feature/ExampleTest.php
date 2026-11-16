@@ -2,11 +2,20 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesOwnerListingSchema;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use CreatesOwnerListingSchema;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createOwnerListingSchema();
+    }
+
     /**
      * A basic test example.
      */

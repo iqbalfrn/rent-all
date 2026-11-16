@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Tests\Concerns\CreatesOwnerListingSchema;
 use Tests\TestCase;
 
 class PublicLayoutTest extends TestCase
 {
+    use CreatesOwnerListingSchema;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createOwnerListingSchema();
+    }
+
     public function test_home_page_uses_the_light_public_shell(): void
     {
         $response = $this->get('/');

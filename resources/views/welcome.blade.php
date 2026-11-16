@@ -44,27 +44,23 @@
 
         <section aria-labelledby="search-title">
             <x-ui.card padding="false" class="border-brand-200">
-                <div class="grid gap-5 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+                <form method="GET" action="{{ route('catalog.index') }}" class="grid gap-5 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
                     <div>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <h2 id="search-title" class="text-heading-3 text-primary-text">What are you working on?</h2>
-                            <span class="rounded-full bg-brand-50 px-2.5 py-1 text-caption font-semibold text-brand-800">Search preview</span>
-                        </div>
-                        <p id="search-preview-note" class="mt-1 text-body-small text-secondary-text">This visual preview is not connected to live equipment yet.</p>
-                        <label for="equipment-search-preview" class="sr-only">Search equipment</label>
+                        <h2 id="search-title" class="text-heading-3 text-primary-text">What are you working on?</h2>
+                        <p class="mt-1 text-body-small text-secondary-text">Search live equipment from local owners by tool, task, or area.</p>
+                        <label for="equipment-search" class="sr-only">Search equipment</label>
                         <input
-                            id="equipment-search-preview"
+                            id="equipment-search"
+                            name="search"
                             type="search"
                             placeholder="Search by tool or task"
-                            readonly
-                            aria-describedby="search-preview-note"
-                            class="mt-4 min-h-12 w-full rounded-md border border-border bg-background px-4 text-body text-primary-text placeholder:text-muted-text"
+                            class="mt-4 min-h-12 w-full rounded-md border border-border bg-background px-4 text-body text-primary-text placeholder:text-muted-text focus:border-brand-700 focus:outline-none"
                         >
                     </div>
-                    <x-ui.button type="button" disabled aria-label="Search preview is not active">
+                    <x-ui.button type="submit">
                         Search
                     </x-ui.button>
-                </div>
+                </form>
             </x-ui.card>
         </section>
 
@@ -74,104 +70,52 @@
                     <p class="text-body-small font-semibold uppercase text-brand-800">Start with a category</p>
                     <h2 id="categories-title" class="mt-1 text-heading-2 text-primary-text">Ideas for your next task</h2>
                 </div>
-                <p class="text-body-small text-muted-text">Temporary category examples, not live catalog data.</p>
+                <a href="{{ route('catalog.index') }}" class="rounded-sm text-body-small font-semibold text-brand-800 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                    Browse all equipment
+                </a>
             </div>
 
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <x-ui.card padding="false" class="min-h-36">
-                    <div class="flex h-full flex-col justify-between p-5">
-                        <span class="text-caption font-semibold uppercase text-brand-800">Example category</span>
-                        <h3 class="text-heading-3 text-primary-text">Power tools</h3>
-                    </div>
-                </x-ui.card>
-                <x-ui.card padding="false" class="min-h-36">
-                    <div class="flex h-full flex-col justify-between p-5">
-                        <span class="text-caption font-semibold uppercase text-brand-800">Example category</span>
-                        <h3 class="text-heading-3 text-primary-text">Garden equipment</h3>
-                    </div>
-                </x-ui.card>
-                <x-ui.card padding="false" class="min-h-36">
-                    <div class="flex h-full flex-col justify-between p-5">
-                        <span class="text-caption font-semibold uppercase text-brand-800">Example category</span>
-                        <h3 class="text-heading-3 text-primary-text">Workshop tools</h3>
-                    </div>
-                </x-ui.card>
-                <x-ui.card padding="false" class="min-h-36">
-                    <div class="flex h-full flex-col justify-between p-5">
-                        <span class="text-caption font-semibold uppercase text-brand-800">Example category</span>
-                        <h3 class="text-heading-3 text-primary-text">Moving and access</h3>
-                    </div>
-                </x-ui.card>
-            </div>
+            @if ($rootCategories->isEmpty())
+                <p class="text-body-small text-muted-text">Categories will appear here once they are available.</p>
+            @else
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($rootCategories as $category)
+                        <a href="{{ route('catalog.index', ['category' => $category->id]) }}" class="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                            <x-ui.card padding="false" class="min-h-36 transition-colors duration-150 hover:border-brand-200">
+                                <div class="flex h-full flex-col justify-between gap-3 p-5">
+                                    <span class="text-caption font-semibold uppercase text-brand-800">Category</span>
+                                    <div>
+                                        <h3 class="text-heading-3 text-primary-text">{{ $category->name }}</h3>
+                                        <p class="mt-1 line-clamp-2 text-body-small text-secondary-text">{{ $category->description }}</p>
+                                    </div>
+                                </div>
+                            </x-ui.card>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         </section>
 
         <section aria-labelledby="featured-title">
             <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p class="text-body-small font-semibold uppercase text-brand-800">A glimpse of what could be shared</p>
-                    <h2 id="featured-title" class="mt-1 text-heading-2 text-primary-text">Illustrative equipment</h2>
+                    <p class="text-body-small font-semibold uppercase text-brand-800">Fresh from local owners</p>
+                    <h2 id="featured-title" class="mt-1 text-heading-2 text-primary-text">Recently added equipment</h2>
                 </div>
-                <p class="text-body-small text-muted-text">Mock examples only. No live listings, owners, or availability are shown.</p>
+                <a href="{{ route('catalog.index') }}" class="rounded-sm text-body-small font-semibold text-brand-800 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                    Browse all equipment
+                </a>
             </div>
 
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <x-ui.card padding="false" class="min-w-0">
-                    <figure class="relative aspect-[4/3] overflow-hidden bg-background">
-                        <img
-                            src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&amp;fit=crop&amp;w=720&amp;q=70"
-                            width="720"
-                            height="540"
-                            alt="Power drill and tools on a work surface"
-                            class="size-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-caption font-semibold text-secondary-text">Illustrative mock</figcaption>
-                    </figure>
-                    <div class="p-4">
-                        <h3 class="text-body font-semibold text-primary-text">Cordless drill</h3>
-                        <p class="mt-1 text-body-small text-secondary-text">A familiar tool for household projects.</p>
-                    </div>
-                </x-ui.card>
-
-                <x-ui.card padding="false" class="min-w-0">
-                    <figure class="relative aspect-[4/3] overflow-hidden bg-background">
-                        <img
-                            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=720&amp;q=70"
-                            width="720"
-                            height="540"
-                            alt="Construction tools and equipment at a work site"
-                            class="size-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-caption font-semibold text-secondary-text">Illustrative mock</figcaption>
-                    </figure>
-                    <div class="p-4">
-                        <h3 class="text-body font-semibold text-primary-text">Work platform</h3>
-                        <p class="mt-1 text-body-small text-secondary-text">An example for reaching a project safely.</p>
-                    </div>
-                </x-ui.card>
-
-                <x-ui.card padding="false" class="min-w-0 sm:col-span-2 lg:col-span-1">
-                    <figure class="relative aspect-[4/3] overflow-hidden bg-background">
-                        <img
-                            src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&amp;fit=crop&amp;w=720&amp;q=70"
-                            width="720"
-                            height="540"
-                            alt="Workshop equipment arranged for a home improvement project"
-                            class="size-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-caption font-semibold text-secondary-text">Illustrative mock</figcaption>
-                    </figure>
-                    <div class="p-4">
-                        <h3 class="text-body font-semibold text-primary-text">Workshop set</h3>
-                        <p class="mt-1 text-body-small text-secondary-text">A sample selection for hands-on work.</p>
-                    </div>
-                </x-ui.card>
-            </div>
+            @if ($featuredListings->isEmpty())
+                <p class="text-body-small text-muted-text">No equipment has been published yet. Check back soon.</p>
+            @else
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($featuredListings as $listing)
+                        @include('catalog._card', ['listing' => $listing])
+                    @endforeach
+                </div>
+            @endif
         </section>
 
         <section aria-labelledby="steps-title">
